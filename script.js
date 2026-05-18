@@ -18,6 +18,7 @@ document.getElementById('current-date').textContent =
 const sheetApiUrl =
   "https://script.google.com/macros/s/AKfycbwsYYBPENLGUXWWpFupIh6eXaO-vZQDT_Cp5QlPUDqWpVEwWjdQaxArKW4B0ydtkg2K/exec";
 
+  
 
 // =========================
 // GOOGLE SHEETS DATA
