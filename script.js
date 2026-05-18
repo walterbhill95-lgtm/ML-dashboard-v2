@@ -23,7 +23,7 @@ const sheetApiUrl =
 // GOOGLE SHEETS DATA
 // =========================
 
-fetch(sheetApiUrl)
+fetch(sheetApiUrl + '?t=' + new Date().getTime())
   .then(response => response.json())
   .then(data => {
 // =========================
@@ -143,6 +143,107 @@ document.getElementById("oil-price")
       isPositive ? "green" : "red"
     );
 
+        // =========================
+    // GOALS
+    // =========================
+
+    // PORTFOLIO
+
+    const portfolioPercent =
+      (
+        data.portfolio.totalValue /
+        data.portfolio.portfolioGoal
+      ) * 100;
+
+    document.getElementById(
+      "portfolio-goal-percent"
+    ).textContent =
+      `${portfolioPercent.toFixed(0)}%`;
+
+    document.getElementById(
+      "portfolio-goal-amount"
+    ).textContent =
+      `$${Number(data.portfolio.totalValue).toLocaleString()} / $250,000`;
+
+    document.getElementById(
+      "portfolio-goal-bar"
+    ).style.width =
+      `${portfolioPercent}%`;
+
+
+    // EMERGENCY
+
+    const emergencyPercent =
+      (
+        data.portfolio.cashPosition /
+        data.portfolio.emergencyFundGoal
+      ) * 100;
+
+    document.getElementById(
+      "emergency-goal-percent"
+    ).textContent =
+      `${emergencyPercent.toFixed(0)}%`;
+
+    document.getElementById(
+      "emergency-goal-amount"
+    ).textContent =
+      `$${Number(data.portfolio.cashPosition).toLocaleString()} / $25,000`;
+
+    document.getElementById(
+      "emergency-goal-bar"
+    ).style.width =
+      `${emergencyPercent}%`;
+
+
+    // CONTRIBUTIONS
+
+    const contributionPercent =
+      (
+        data.portfolio.contributions /
+        data.portfolio.contributionGoal
+      ) * 100;
+
+    document.getElementById(
+      "contribution-goal-percent"
+    ).textContent =
+      `${contributionPercent.toFixed(0)}%`;
+
+    document.getElementById(
+      "contribution-goal-amount"
+    ).textContent =
+      `$${Number(data.portfolio.contributions).toLocaleString()} / $18,000`;
+
+    document.getElementById(
+      "contribution-goal-bar"
+    ).style.width =
+      `${contributionPercent}%`;
+
+
+    // CAR PAYOFF
+
+    const carPercent =
+      (
+        (
+          data.portfolio.originalCarLoan -
+          data.portfolio.carLoanBalance
+        ) /
+        data.portfolio.originalCarLoan
+      ) * 100;
+
+    document.getElementById(
+      "car-goal-percent"
+    ).textContent =
+      `${carPercent.toFixed(0)}%`;
+
+    document.getElementById(
+      "car-goal-amount"
+    ).textContent =
+      `$${Number(data.portfolio.originalCarLoan - data.portfolio.carLoanBalance).toLocaleString()} Paid Off`;
+
+    document.getElementById(
+      "car-goal-bar"
+    ).style.width =
+      `${carPercent}%`;
 
     // =========================
     // BILLS
@@ -154,6 +255,16 @@ document.getElementById("oil-price")
     billsContainer.innerHTML = "";
 
     let totalBills = 0;
+    
+    data.bills = data.bills.filter(
+      bill => Number(bill.amount) > 0
+    );
+
+    data.bills.sort((a, b) => {
+
+  return new Date(a.date) - new Date(b.date);
+
+});
 
     data.bills.forEach(bill => {
 
